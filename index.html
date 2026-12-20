@@ -50,5 +50,8 @@ function makeGenericSquad(team){let positions=['GK','RB','CB','CB','LB','DM','CM
 function closeSetup(){document.getElementById('setupModal').style.display='none';render()}
 function restartGame(){if(!confirm('کل سیو فعلی پاک شود و بازی از ابتدا شروع شود؟'))return;localStorage.removeItem('mfc_pishtazan_save_v1');s=JSON.parse(JSON.stringify(defaultState));fillSetupLists();document.getElementById('setupModal').style.display='flex';render()}
 
-fillSetupLists();if(!s.managerName){document.getElementById("setupModal").style.display="flex"}else{document.getElementById("setupModal").style.display="none"}render();
+
+// Guarded event handlers: avoid silent failures from inline buttons.
+window.show=show;window.playMatch=playMatch;window.advanceWeek=advanceWeek;window.setFormation=setFormation;window.setSubs=setSubs;window.saveTactics=saveTactics;window.train=train;window.buy=buy;window.startCareer=startCareer;window.closeSetup=closeSetup;window.restartGame=restartGame;window.updateCoachChoice=updateCoachChoice;
+try{fillSetupLists();document.getElementById("setupModal").style.display=s.managerName?"none":"flex";render()}catch(e){console.error("Game startup error",e);document.getElementById("setupModal").style.display="flex";document.getElementById("coachInfo").textContent="خطای شروع بازی: "+e.message}
 </script></body></html>
